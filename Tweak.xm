@@ -2663,12 +2663,46 @@ static void LSRApplyIOS15Transitions(id settings) {
     }
 }
 
+@interface CSCoverSheetTransitionsSettings : NSObject
+- (id)sameWallpaperInitialTransitionSettings;
+- (id)sameWallpaperSubsequentTransitionSettings;
+- (id)differentWallpaperInitialTransitionSettings;
+- (id)differentWallpaperSubsequentTransitionSettings;
+@end
+
+// ios picks same/different from its own posters (homeScreenPosterMirrorsLock), it doesn't
+// know our designs. -1 = let ios decide, 0 = same, 1 = different
+static int LSRDesignsDiffer(void) {
+    if (!sLSRWallpaperDesignDir) return -1; // no design yet, ios's wallpaper shows
+    return sLSRHomeDesignDir && ![sLSRHomeDesignDir isEqualToString:sLSRWallpaperDesignDir];
+}
+
 %group LSRUnlock
 
 %hook CSCoverSheetTransitionsSettings
 - (void)setDefaultValues {
     %orig;
     LSRApplyIOS15Transitions(self);
+}
+
+- (id)sameWallpaperInitialTransitionSettings {
+    if (LSRDesignsDiffer() == 1) return [self differentWallpaperInitialTransitionSettings];
+    return %orig;
+}
+
+- (id)sameWallpaperSubsequentTransitionSettings {
+    if (LSRDesignsDiffer() == 1) return [self differentWallpaperSubsequentTransitionSettings];
+    return %orig;
+}
+
+- (id)differentWallpaperInitialTransitionSettings {
+    if (LSRDesignsDiffer() == 0) return [self sameWallpaperInitialTransitionSettings];
+    return %orig;
+}
+
+- (id)differentWallpaperSubsequentTransitionSettings {
+    if (LSRDesignsDiffer() == 0) return [self sameWallpaperSubsequentTransitionSettings];
+    return %orig;
 }
 
 %end
