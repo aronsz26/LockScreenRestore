@@ -34,6 +34,8 @@ details = [
 ]
 changelog = [
     {"class": "DepictionMarkdownView", "useSpacing": True, "markdown":
+        "**1.9.8**\n- Pulling the lock screen down over the home screen blurs the wallpaper again when lock and home screen use different wallpapers, like iOS 15"},
+    {"class": "DepictionMarkdownView", "useSpacing": True, "markdown":
         "**1.9.7**\n- The home screen wallpaper no longer stays turned sideways after closing an app that was in landscape\n"
         "- The home screen preview in Settings → Wallpaper no longer shows the App Library and updates after closing an app"},
     {"class": "DepictionMarkdownView", "useSpacing": True, "markdown":
