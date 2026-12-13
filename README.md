@@ -32,6 +32,10 @@ make package FINALPACKAGE=1
 
 Needs [Theos](https://theos.dev) and the iOS 16.5 SDK.
 
+## Thanks
+
+Thanks to everyone who tested LockScreenRestore and reported issues. Special thanks to @DasherLV for all the testing and feedback, and to @QazarXD, @GrooveMusic10, @Mortyick, @ddqdb, @0xl0cal, @rpocpab-spec and @j8t12 for their reports. Thanks to @yaowell for the roothide and rootless builds, and to [SniperGER](https://github.com/SniperGER/iOS-Wallpapers) for the wallpaper archive.
+
 ## License
 
 [MIT](LICENSE). Feel free to fork it.
