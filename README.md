@@ -4,10 +4,10 @@
 
 <h1 align="center">LockScreenRestore</h1>
 
-Brings the iOS 15 lock screen back to iOS 16: clock, notifications, music player, unlock animation and wallpapers. Every part has its own switch.
+> [!WARNING]
+> **No longer maintained.** LockScreenRestore is stable and 1.9.8 is the final version. I'm focusing on legacy jailbreak projects now and don't have the time to keep working on it, so there won't be further updates or issue fixes.
 
-> [!NOTE]
-> LockScreenRestore is stable and 1.9.8 is the final version. I'm focusing on legacy jailbreak projects now and don't have the time to keep working on it, so there won't be further updates or issue fixes.
+Brings the iOS 15 lock screen back to iOS 16: clock, notifications, music player, unlock animation and wallpapers. Every part has its own switch.
 
 <p align="center">
   <img src="screenshots/lockscreen.png" width="200" alt="Lock screen with the iOS 15 clock, padlock and Focus pill">
